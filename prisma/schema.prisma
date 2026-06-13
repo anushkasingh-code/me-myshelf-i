@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String           @id @default(cuid())
+  email          String           @unique
+  name           String?
+  image          String?
+  emailVerified  DateTime?
+  createdAt      DateTime         @default(now())
+  shelves        Shelf[]
+  sessions       ReadingSession[]
+  reflections    Reflection[]
+  concepts       Concept[]
+  accounts       Account[]
+  authSessions   Session[]
+}
+
+model Book {
+  id          String           @id @default(cuid())
+  olId        String           @unique
+  title       String
+  author      String
+  coverUrl    String?
+  description String?
+  genres      String?
+  sessions    ReadingSession[]
+  shelfBooks  ShelfBook[]
+}
+
+model Shelf {
+  id         String      @id @default(cuid())
+  userId     String
+  name       String
+  moodTag    String?
+  createdAt  DateTime    @default(now())
+  user       User        @relation(fields: [userId], references: [id])
+  books      ShelfBook[]
+}
+
+model ShelfBook {
+  id       String   @id @default(cuid())
+  shelfId  String
+  bookId   String
+  addedAt  DateTime @default(now())
+  shelf    Shelf    @relation(fields: [shelfId], references: [id])
+  book     Book     @relation(fields: [bookId], references: [id])
+}
+
+model ReadingSession {
+  id            String       @id @default(cuid())
+  userId        String
+  bookId        String
+  status        String       @default("reading")
+  currentPage   Int?
+  totalPages    Int?
+  hangoverRating Int?
+  startedAt     DateTime     @default(now())
+  finishedAt    DateTime?
+  user          User         @relation(fields: [userId], references: [id])
+  book          Book         @relation(fields: [bookId], references: [id])
+  reflection    Reflection?
+  wrapped       BookWrapped?
+}
+
+model Reflection {
+  id          String              @id @default(cuid())
+  sessionId   String              @unique
+  userId      String
+  body        String
+  toneSummary String?
+  createdAt   DateTime            @default(now())
+  session     ReadingSession      @relation(fields: [sessionId], references: [id])
+  user        User                @relation(fields: [userId], references: [id])
+  concepts    ReflectionConcept[]
+}
+
+model Concept {
+  id          String              @id @default(cuid())
+  userId      String
+  label       String
+  frequency   Int                 @default(1)
+  user        User                @relation(fields: [userId], references: [id])
+  reflections ReflectionConcept[]
+}
+
+model ReflectionConcept {
+  reflectionId String
+  conceptId    String
+  reflection   Reflection @relation(fields: [reflectionId], references: [id])
+  concept      Concept    @relation(fields: [conceptId], references: [id])
+  @@id([reflectionId, conceptId])
+}
+
+model BookWrapped {
+  id           String         @id @default(cuid())
+  sessionId    String         @unique
+  narrative    String
+  topConcepts  String
+  totalMinutes Int?
+  generatedAt  DateTime       @default(now())
+  session      ReadingSession @relation(fields: [sessionId], references: [id])
+}
+
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  @@unique([identifier, token])
+}
