@@ -1,16 +1,10 @@
-import SidebarCounts from "@/components/layouts/SidebarCounts";
+import SidebarWrapper from "@/components/layouts/sidebarWrapper"
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
-      <SidebarCounts />
-      <main className="flex-1 px-10 py-8">
-        {children}
-      </main>
+      <SidebarWrapper />
+      <main className="flex-1 px-10 py-8">{children}</main>
     </div>
-  );
+  )
 }
