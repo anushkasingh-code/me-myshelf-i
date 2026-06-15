@@ -38,18 +38,24 @@ export default function DashboardReadingCard({ session }: { session: ReadingSess
   const handleMarkFinished = async () => {
     setIsFinishing(true)
     try {
-      await fetch("/api/sessions/finish", {
+      const res = await fetch("/api/sessions/finish", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sessionId: session.id,
           hangoverRating: parseInt(hangoverRating as any),
         }),
-      })
-      setShowHangoverModal(false)
-      window.location.reload()
+     })
+     const data = await res.json()
+     setShowHangoverModal(false)
+     if (data.redirectTo) {
+       window.location.href = data.redirectTo
+     } else {
+       window.location.href = `/reflect/${session.id}`
+     }
     } catch (error) {
       console.error("Error marking finished:", error)
+      window.location.href = `/reflect/${session.id}`
     } finally {
       setIsFinishing(false)
     }

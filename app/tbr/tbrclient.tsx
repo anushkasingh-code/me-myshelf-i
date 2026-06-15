@@ -56,7 +56,8 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
   if (books.length === 0) {
     return (
       <div className="max-w-2xl">
-        <h1 className="font-serif text-3xl font-semibold mb-2" style={{ color: "#2C2416" }}>
+        <h1 className="font-serif text-3xl font-semibold mb-2"
+          style={{ color: "#2C2416" }}>
           tbr pile
         </h1>
         <div className="mt-20 text-center">
@@ -80,7 +81,8 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
   return (
     <div className="max-w-2xl">
       <div className="mb-8">
-        <h1 className="font-serif text-3xl font-semibold mb-1" style={{ color: "#2C2416" }}>
+        <h1 className="font-serif text-3xl font-semibold mb-1"
+          style={{ color: "#2C2416" }}>
           tbr pile
         </h1>
         <p className="text-sm" style={{ color: "#8C8070" }}>
@@ -129,7 +131,11 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
                 onClick={() => removeFromTbr(sb.id)}
                 disabled={loading === sb.id}
                 className="px-3 py-1.5 rounded-lg text-xs font-medium"
-                style={{ background: "transparent", border: "1px solid #E2D9CC", color: "#8C8070" }}>
+                style={{
+                  background: "transparent",
+                  border: "1px solid #E2D9CC",
+                  color: "#8C8070"
+                }}>
                 remove
               </button>
             </div>

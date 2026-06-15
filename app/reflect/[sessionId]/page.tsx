@@ -3,12 +3,13 @@ import { db } from "@/lib/db"
 import { redirect } from "next/navigation"
 import ReflectClient from "./ReflectClient"
 
-export default async function ReflectPage({ params }: { params: { sessionId: string } }) {
+export default async function ReflectPage({ params }: { params: Promise<{ sessionId: string }> }) {
+  const { sessionId } = await params
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
   const readingSession = await db.readingSession.findUnique({
-    where: { id: params.sessionId },
+    where: { id: sessionId },
     include: { book: true },
   })
 
@@ -18,7 +19,7 @@ export default async function ReflectPage({ params }: { params: { sessionId: str
 
   return (
     <ReflectClient
-      sessionId={params.sessionId}
+      sessionId={sessionId}
       book={{
         id: readingSession.book.id,
         title: readingSession.book.title,

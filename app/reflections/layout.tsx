@@ -1,4 +1,4 @@
-import SidebarWrapper from "@/components/layouts/sidebarWrapper"
+import SidebarWrapper from "@/components/layouts/SidebarWrapper"
 
 export default function ReflectionsLayout({ children }: { children: React.ReactNode }) {
   return (

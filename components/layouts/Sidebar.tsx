@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 import { BookOpen, Layers, Dna, PenLine, Plus, Search } from "lucide-react";
 
 type Shelf = { id: string; name: string; count: number }
@@ -81,13 +80,14 @@ export default function Sidebar({ shelves, tbrCount }: SidebarProps) {
           </Link>
         ))}
 
-        <button className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-all w-full mt-0.5"
+        <Link href="/shelves"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-all w-full mt-0.5"
           style={{ color: "#A89880" }}>
           <Plus size={13} />
           <span style={{ fontFamily: '"Caveat", cursive', fontSize: "16px" }}>
             add a shelf
           </span>
-        </button>
+        </Link>
       </div>
 
       <div className="px-4 mt-2">
@@ -137,6 +137,7 @@ export default function Sidebar({ shelves, tbrCount }: SidebarProps) {
           <span className="text-sm font-medium">anushka</span>
         </div>
       </div>
+
     </aside>
   );
 }

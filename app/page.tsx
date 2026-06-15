@@ -1,7 +1,8 @@
-export default function Home() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="font-serif text-4xl text-ink">me, my shelf & i</h1>
-    </div>
-  );
+import { redirect } from "next/navigation"
+import { auth } from "@/auth"
+
+export default async function Home() {
+  const session = await auth()
+  if (session?.user) redirect("/dashboard")
+  else redirect("/login")
 }
