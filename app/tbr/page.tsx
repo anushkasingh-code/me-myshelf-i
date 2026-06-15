@@ -11,7 +11,17 @@ export default async function TbrPage() {
     where: { userId: session.user.id, name: "tbr" },
     include: {
       books: {
-        include: { book: true },
+        include: {
+          book: {
+            select: {
+              id: true,
+              title: true,
+              author: true,
+              coverUrl: true,
+              description: true,
+            },
+          },
+        },
         orderBy: { addedAt: "desc" },
       },
     },
