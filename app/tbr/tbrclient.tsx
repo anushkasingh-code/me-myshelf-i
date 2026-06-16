@@ -3,6 +3,8 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { X } from "lucide-react"
+import toast from "react-hot-toast";
+import { PeekingCat } from "@/components/ui/BlackCat"
 
 type ShelfBook = {
   id: string
@@ -15,27 +17,18 @@ type ShelfBook = {
   }
 }
 
-const spineGradients = [
-  { bg: "#2D4A3E", text: "#A8C4AA" },
-  { bg: "#2C1A3A", text: "#C4A8D4" },
-  { bg: "#1A2C44", text: "#A8B8D4" },
-  { bg: "#4A3B28", text: "#D4C4A8" },
-  { bg: "#3A1C2C", text: "#D4A8B8" },
-  { bg: "#1C3A2C", text: "#A8D4B8" },
-  { bg: "#3A2C1A", text: "#D4C0A8" },
-  { bg: "#1C1C3A", text: "#A8A8D4" },
+const spineColors = [
+  { bg: "#8B6914", border: "#6B4F0F", text: "#F2EBE0" },
+  { bg: "#6B4F2A", border: "#4A3018", text: "#F2EBE0" },
+  { bg: "#7C5C3A", border: "#5A3E20", text: "#F2EBE0" },
+  { bg: "#9C7A3A", border: "#7A5A20", text: "#2C2416" },
+  { bg: "#5A4030", border: "#3A2818", text: "#F2EBE0" },
+  { bg: "#8C7040", border: "#6A5028", text: "#2C2416" },
+  { bg: "#6B5535", border: "#4A3820", text: "#F2EBE0" },
+  { bg: "#A08040", border: "#7A6028", text: "#2C2416" },
 ]
 
-const messyOffsets = [
-  { rotate: -2, x: 4 },
-  { rotate: 1.5, x: -6 },
-  { rotate: -1, x: 8 },
-  { rotate: 2.5, x: -3 },
-  { rotate: -0.5, x: 6 },
-  { rotate: 1, x: -8 },
-  { rotate: -2.5, x: 2 },
-  { rotate: 0.5, x: -5 },
-]
+const messyOffsets = [-6, 8, -3, 10, -8, 4, -5, 7, -2, 9]
 
 export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
   const router = useRouter()
@@ -50,6 +43,7 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ bookId }),
     })
+    toast.success("enjoy the read")
     await fetch("/api/tbr/remove", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
@@ -66,9 +60,10 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ shelfBookId }),
     })
+    toast("removed from pile", { icon: "📤" })
     setBooks((prev) => prev.filter((b) => b.id !== shelfBookId))
     if (selected?.id === shelfBookId) setSelected(null)
-    setLoading(null)
+    loading === shelfBookId && setLoading(null)
   }
 
   if (books.length === 0) {
@@ -97,76 +92,99 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
   }
 
   return (
-    <div className="max-w-2xl">
-      <div className="mb-10">
+    <div className="max-w-3xl">
+      <div className="mb-8">
         <h1 className="font-serif text-3xl font-semibold mb-1"
           style={{ color: "#2C2416" }}>
           tbr pile
         </h1>
         <p className="text-sm" style={{ color: "#8C8070" }}>
-          {books.length} book{books.length !== 1 ? "s" : ""} waiting
+          {books.length} book{books.length !== 1 ? "s" : ""} waiting to be read
         </p>
       </div>
 
-      <div className="flex gap-8 items-start">
-        {/* Messy vertical stack */}
-        <div className="relative flex-shrink-0" style={{ width: "80px", height: `${books.length * 28 + 60}px` }}>
-          {books.map((sb, i) => {
-            const spine = spineGradients[i % spineGradients.length]
-            const offset = messyOffsets[i % messyOffsets.length]
-            const isSelected = selected?.id === sb.id
-            const reverseI = books.length - 1 - i
+      <div className="flex gap-10 items-start">
 
-            return (
-              <button
-                key={sb.id}
-                onClick={() => setSelected(isSelected ? null : sb)}
-                className="absolute transition-all duration-200"
-                style={{
-                  top: `${reverseI * 26}px`,
-                  left: `${20 + offset.x}px`,
-                  width: "44px",
-                  height: "28px",
-                  transform: `rotate(${offset.rotate}deg) ${isSelected ? "scale(1.05)" : "scale(1)"}`,
-                  zIndex: isSelected ? 20 : reverseI,
-                }}>
-                <div
-                  className="w-full h-full rounded-sm flex items-center justify-center overflow-hidden shadow-md"
+        {/* LEFT — messy vertical spine stack */}
+        <div className="flex-shrink-0 flex flex-col items-start gap-0 relative"
+          style={{ width: "160px" }}>
+
+          {/* Instruction at top */}
+          <p className="text-xs italic mb-4 text-center w-full"
+            style={{ color: "#A89880" }}>
+            tap a spine to peek inside
+          </p>
+
+          {/* Stacked spines */}
+          <div className="relative w-full">
+            {books.map((sb, i) => {
+              const spine = spineColors[i % spineColors.length]
+              const offsetX = messyOffsets[i % messyOffsets.length]
+              const isSelected = selected?.id === sb.id
+              const rotations = [-1.5, 0.8, -0.5, 1.2, -1, 0.5, -0.8, 1.5]
+              const rotate = rotations[i % rotations.length]
+
+              return (
+                <button
+                  key={sb.id}
+                  onClick={() => setSelected(isSelected ? null : sb)}
+                  className="relative flex items-center transition-all duration-200"
                   style={{
-                    background: spine.bg,
-                    borderBottom: `2px solid rgba(0,0,0,0.2)`,
-                    borderRight: `1px solid rgba(0,0,0,0.15)`,
-                    borderLeft: `1px solid rgba(255,255,255,0.1)`,
-                    outline: isSelected ? `2px solid ${spine.text}` : "none",
+                    width: `${100 + Math.abs(offsetX)}px`,
+                    height: "38px",
+                    marginLeft: `${offsetX < 0 ? 0 : offsetX}px`,
+                    marginBottom: "-2px",
+                    transform: `rotate(${rotate}deg) ${isSelected ? "translateX(8px)" : ""}`,
+                    zIndex: isSelected ? 20 : i,
                   }}>
-                  <span style={{
-                    fontSize: "7px",
-                    color: spine.text,
-                    fontFamily: '"Playfair Display", serif',
-                    fontWeight: 600,
-                    overflow: "hidden",
-                    whiteSpace: "nowrap",
-                    maxWidth: "38px",
-                    display: "block",
-                    textOverflow: "ellipsis",
-                    padding: "0 3px",
-                  }}>
-                    {sb.book.title}
-                  </span>
-                </div>
-              </button>
-            )
-          })}
+                  <div
+                    className="w-full h-full flex items-center px-3 overflow-hidden"
+                    style={{
+                      background: spine.bg,
+                      borderTop: `1px solid rgba(255,255,255,0.12)`,
+                      borderBottom: `2px solid ${spine.border}`,
+                      borderLeft: `3px solid rgba(255,255,255,0.08)`,
+                      borderRight: `1px solid rgba(0,0,0,0.2)`,
+                      boxShadow: isSelected
+                        ? `4px 0 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)`
+                        : `2px 2px 6px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.08)`,
+                    }}>
+                    <span style={{
+                      fontSize: "11px",
+                      color: spine.text,
+                      fontFamily: '"Playfair Display", serif',
+                      fontWeight: 600,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      letterSpacing: "0.02em",
+                    }}>
+                      {sb.book.title}
+                    </span>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
 
-          {/* Stack shadow at bottom */}
-          <div className="absolute bottom-0 left-4 right-4 h-3 rounded-full"
+          {/* Shadow under pile */}
+          <div className="mt-1 ml-2"
             style={{
-              background: "radial-gradient(ellipse, rgba(44,36,22,0.25), transparent)",
-              filter: "blur(3px)",
+              width: "120px",
+              height: "6px",
+              background: "radial-gradient(ellipse, rgba(44,36,22,0.3), transparent 70%)",
+              filter: "blur(2px)",
             }} />
+            
+          {/* Peeking cat — FIXED: Wrapped styling to clear TypeScript red lines */}
+          <div className="flex justify-center -mt-1">
+            <div style={{ width: "100px", opacity: 0.9 }}>
+              <PeekingCat />
+            </div>
+          </div>
         </div>
 
-        {/* Book detail panel — shows when a book is selected */}
+        {/* RIGHT — book detail panel */}
         {selected ? (
           <div className="flex-1 rounded-2xl p-5 relative"
             style={{ background: "#FBF7F2", border: "1px solid #E2D9CC" }}>
@@ -179,12 +197,14 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
             <div className="flex gap-3 mb-4">
               {selected.book.coverUrl ? (
                 <img src={selected.book.coverUrl} alt={selected.book.title}
-                  className="w-14 h-20 rounded-lg object-cover shadow-md shrink-0" />
+                  className="w-16 h-22 rounded-lg object-cover shadow-md shrink-0"
+                  style={{ height: "88px" }} />
               ) : (
-                <div className="w-14 h-20 rounded-lg shrink-0 flex items-center justify-center text-lg font-bold text-white shadow-md"
+                <div className="w-16 rounded-lg shrink-0 flex items-center justify-center text-lg font-bold text-white shadow-md"
                   style={{
-                    background: spineGradients[
-                      books.findIndex((b) => b.id === selected.id) % spineGradients.length
+                    height: "88px",
+                    background: spineColors[
+                      books.findIndex((b) => b.id === selected.id) % spineColors.length
                     ].bg,
                   }}>
                   {selected.book.title[0]}
@@ -202,9 +222,21 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
             </div>
 
             {selected.book.description && (
-              <p className="text-xs leading-relaxed mb-4 line-clamp-4"
-                style={{ color: "#6B5E4E" }}>
+              <p className="text-xs leading-relaxed mb-4"
+                style={{
+                  color: "#6B5E4E",
+                  display: "-webkit-box",
+                  WebkitLineClamp: 4,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                } as any}>
                 {selected.book.description}
+              </p>
+            )}
+
+            {!selected.book.description && (
+              <p className="text-xs italic mb-4" style={{ color: "#A89880" }}>
+                no description available
               </p>
             )}
 
@@ -230,11 +262,16 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
             </div>
           </div>
         ) : (
-          <div className="flex-1 flex items-center justify-center py-12">
-            <p className="text-sm italic text-center"
-              style={{ color: "#A89880" }}>
-              tap a book spine<br />to see what's waiting
-            </p>
+          <div className="flex-1 flex items-start pt-8">
+            <div className="rounded-2xl p-6 w-full"
+              style={{ background: "#FBF7F2", border: "1px solid #E2D9CC" }}>
+              <p className="font-serif text-base mb-1" style={{ color: "#2C2416" }}>
+                {books.length} book{books.length !== 1 ? "s" : ""} in your pile
+              </p>
+              <p className="text-xs" style={{ color: "#8C8070" }}>
+                tap any spine on the left to see what's inside
+              </p>
+            </div>
           </div>
         )}
       </div>

@@ -77,9 +77,9 @@ export default function AddToShelfButton({
                 cursor: isAdded ? "default" : "pointer",
               }}>
               <span style={{
-                fontFamily: '"Caveat", cursive',
-                fontSize: "17px",
-                fontWeight: 500,
+                fontFamily: '"Dancing Script", cursive',
+                fontSize: "18px",
+                fontWeight: 600,
               }}>
                 {shelf.name}
               </span>

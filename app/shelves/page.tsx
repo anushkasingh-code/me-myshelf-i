@@ -3,6 +3,7 @@ import { db } from "@/lib/db"
 import { redirect } from "next/navigation"
 import Link from "next/link"
 import AddShelfButton from "./AddShelfButton"
+import PageWrapper from "@/components/ui/PageWrapper"
 
 export default async function ShelvesPage() {
   const session = await auth()
@@ -48,9 +49,9 @@ export default async function ShelvesPage() {
               style={{ background: "#FBF7F2", border: "1px solid #E2D9CC" }}>
               <div className="flex-1">
                 <div style={{
-                  fontFamily: '"Caveat", cursive',
+                  fontFamily: '"Dancing Script", cursive',
                   fontSize: "22px",
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: "#2C2416",
                   lineHeight: 1.2,
                 }}>
@@ -75,4 +76,11 @@ export default async function ShelvesPage() {
       )}
     </div>
   )
+  return (
+  <PageWrapper>
+    <div className="max-w-2xl">
+      ...
+    </div>
+  </PageWrapper>
+)
 }

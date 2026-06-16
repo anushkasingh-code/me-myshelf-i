@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { Search, Plus, BookMarked, BookOpen } from "lucide-react"
+import PageWrapper from "@/components/ui/PageWrapper"
 
 type Book = {
   olId: string
@@ -74,7 +75,7 @@ export default function SearchPage() {
           find a book
         </h1>
         <p className="text-sm" style={{ color: "#8C8070" }}>
-          search any title, author, or ISBN
+          search any title or author  
         </p>
       </div>
 

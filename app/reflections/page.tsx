@@ -2,6 +2,7 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { redirect } from "next/navigation"
 import Link from "next/link"
+import PageWrapper from "@/components/ui/PageWrapper"
 
 export default async function ReflectionsPage() {
   const session = await auth()
@@ -17,7 +18,8 @@ export default async function ReflectionsPage() {
   })
 
   return (
-    <div className="max-w-2xl">
+    <PageWrapper>
+       <div className="max-w-2xl">
       <div className="mb-8">
         <h1 className="font-serif text-3xl font-semibold mb-1" style={{ color: "#2C2416" }}>
           reflections
@@ -89,5 +91,6 @@ export default async function ReflectionsPage() {
         </div>
       )}
     </div>
+   </PageWrapper>
   )
 }

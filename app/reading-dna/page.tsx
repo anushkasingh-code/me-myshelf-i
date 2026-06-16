@@ -2,6 +2,7 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { redirect } from "next/navigation"
 import ReadingDnaClient from "./ReadingDnaClient"
+import PageWrapper from "@/components/ui/PageWrapper"
 
 export default async function ReadingDnaPage() {
   const session = await auth()
@@ -28,10 +29,13 @@ export default async function ReadingDnaPage() {
   const recentBooks = reflections.map((r) => r.session.book.title)
 
   return (
-    <ReadingDnaClient
-      concepts={concepts.map((c) => ({ label: c.label, frequency: c.frequency }))}
-      totalBooks={totalBooks}
-      recentBooks={recentBooks}
-    />
+    <PageWrapper>
+      <ReadingDnaClient
+        concepts={concepts.map((c) => ({ label: c.label, frequency: c.frequency }))}
+        totalBooks={totalBooks}
+        recentBooks={recentBooks}
+      />
+    </PageWrapper>
   )
+  
 }

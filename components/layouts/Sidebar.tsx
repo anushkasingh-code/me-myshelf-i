@@ -66,9 +66,9 @@ export default function Sidebar({ shelves, tbrCount }: SidebarProps) {
               : { color: "#6B5E4E" }}>
             <span className="flex-1 truncate"
               style={{
-                fontFamily: '"Caveat", cursive',
-                fontSize: "17px",
-                fontWeight: 500,
+                fontFamily: '"Dancing Script", cursive',
+                fontSize: "18px",
+                fontWeight: 600,
                 color: pathname === `/shelves/${shelf.id}` ? "#F2EBE0" : "#8C6A3F",
               }}>
               {shelf.name}
@@ -84,7 +84,7 @@ export default function Sidebar({ shelves, tbrCount }: SidebarProps) {
           className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-all w-full mt-0.5"
           style={{ color: "#A89880" }}>
           <Plus size={13} />
-          <span style={{ fontFamily: '"Caveat", cursive', fontSize: "16px" }}>
+          <span style={{ fontFamily: '"Dancing Script", cursive', fontSize: "18px", fontWeight: 600 }}>
             add a shelf
           </span>
         </Link>

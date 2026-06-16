@@ -2,6 +2,7 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 import { redirect } from "next/navigation"
 import TbrClient from "./TbrClient"
+import PageWrapper from "@/components/ui/PageWrapper"
 
 export default async function TbrPage() {
   const session = await auth()
@@ -27,5 +28,9 @@ export default async function TbrPage() {
     },
   })
 
-  return <TbrClient shelfBooks={tbrShelf?.books ?? []} />
+  return (
+    <PageWrapper>
+      <TbrClient shelfBooks={tbrShelf?.books ?? []} />
+    </PageWrapper>
+  )
 }
