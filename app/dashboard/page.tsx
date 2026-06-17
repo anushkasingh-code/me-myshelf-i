@@ -71,44 +71,48 @@ export default async function Dashboard() {
         </div>
 
         {/* Currently Reading Card or Empty State */}
-        <div className="rounded-2xl p-8 mb-4 relative overflow-hidden"
-          style={{ background: "#FBF7F2", border: "1px solid #E2D9CC" }}>
-          {/* Warm ambient glow */}
-          <div className="absolute top-0 right-0 w-32 h-32 rounded-full pointer-events-none"
-            style={{
-              background: "radial-gradient(circle, rgba(196,134,58,0.08), transparent 70%)",
-              filter: "blur(20px)",
-            }} />
-          <div className="relative text-center">
-            {/* Mini shelf illustration */}
-            <div className="flex items-end justify-center gap-0.5 mb-1 mx-auto" style={{ width: "120px" }}>
-              {[50, 65, 45, 70, 55].map((h, i) => (
-               <div key={i} className="flex-1 rounded-t-sm"
-                 style={{
-                   height: `${h}px`,
-                   background: ["#2D4A3E","#4A3B28","#2C1A3A","#1A2C44","#3A1C2C"][i],
-                   borderRight: "1px solid rgba(0,0,0,0.15)",
+        {currentlyReading ? (
+          <DashboardReadingCard session={currentlyReading} />
+        ) : (
+          <div className="rounded-2xl p-8 mb-4 relative overflow-hidden"
+            style={{ background: "#FBF7F2", border: "1px solid #E2D9CC" }}>
+            {/* Warm ambient glow */}
+            <div className="absolute top-0 right-0 w-32 h-32 rounded-full pointer-events-none"
+              style={{
+                background: "radial-gradient(circle, rgba(196,134,58,0.08), transparent 70%)",
+                filter: "blur(20px)",
+              }} />
+            <div className="relative text-center">
+              {/* Mini shelf illustration */}
+              <div className="flex items-end justify-center gap-0.5 mb-1 mx-auto" style={{ width: "120px" }}>
+                {[50, 65, 45, 70, 55].map((h, i) => (
+                  <div key={i} className="flex-1 rounded-t-sm"
+                    style={{
+                      height: `${h}px`,
+                      background: ["#2D4A3E","#4A3B28","#2C1A3A","#1A2C44","#3A1C2C"][i],
+                      borderRight: "1px solid rgba(0,0,0,0.15)",
+                    }} />
+                ))}
+              </div>
+              <div className="w-full h-2 mx-auto rounded-sm mb-4"
+                style={{
+                  maxWidth: "120px",
+                  background: "linear-gradient(180deg, #8B6914, #5A4010)",
                 }} />
-           ))}
-        </div>
-       <div className="w-full h-2 mx-auto rounded-sm mb-4"
-         style={{
-           maxWidth: "120px",
-           background: "linear-gradient(180deg, #8B6914, #5A4010)",
-         }} />
-       <p className="font-serif text-lg mb-2" style={{ color: "#2C2416" }}>
-          no books in progress
-       </p>
-       <p className="text-sm mb-6" style={{ color: "#8C8070" }}>
-         start a new book from your tbr pile or find one
-       </p>
-      <Link href="/search"
-        className="inline-block px-5 py-2 rounded-lg text-sm font-semibold"
-        style={{ background: "#2C2416", color: "#F2EBE0" }}>
-        find a book
-      </Link>
-    </div>
-  </div>
+              <p className="font-serif text-lg mb-2" style={{ color: "#2C2416" }}>
+                no books in progress
+              </p>
+              <p className="text-sm mb-6" style={{ color: "#8C8070" }}>
+                start a new book from your tbr pile or find one
+              </p>
+              <Link href="/search"
+                className="inline-block px-5 py-2 rounded-lg text-sm font-semibold"
+                style={{ background: "#2C2416", color: "#F2EBE0" }}>
+                find a book
+              </Link>
+            </div>
+          </div>
+        )}
 
         {/* Read Receipt */}
         {finishedBook && <DashboardReadReceipt session={finishedBook} />}

@@ -37,21 +37,20 @@ export default function TbrClient({ shelfBooks }: { shelfBooks: ShelfBook[] }) {
   const [selected, setSelected] = useState<ShelfBook | null>(null)
 
   async function startReading(bookId: string, shelfBookId: string) {
-    setLoading(bookId)
-    await fetch("/api/sessions/start", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ bookId }),
-    })
-    toast.success("enjoy the read")
-    await fetch("/api/tbr/remove", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ shelfBookId }),
-    })
-    router.push("/dashboard")
-    router.refresh()
-  }
+  setLoading(bookId)
+  await fetch("/api/sessions/start", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ bookId }),
+  })
+  toast.success("enjoy the read")
+  await fetch("/api/tbr/remove", {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ shelfBookId }),
+  })
+  window.location.href = "/dashboard"
+}
 
   async function removeFromTbr(shelfBookId: string) {
     setLoading(shelfBookId)
