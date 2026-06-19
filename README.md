@@ -1,54 +1,63 @@
-## me, my shelf & i     𓍢ִ໋✧ ༘📖
-"Reading without reflection is just collecting."
+## me, my shelf & i  📖
 
-Most book tracking apps treat books like retail commodities—built entirely around consumption, star ratings, and consumerism. 
-me, my shelf & i is a deeply personalized, full-stack digital sanctuary designed for retention, reflection, and synthesis.
+A reading companion for people who feel too much about books. 
 
-It challenges the "collecting" mindset by forcing you to reflect on what you read, visualizes your library like a bookstore, and uses an AI pipeline to map your cognitive reading DNA.
+This tracks the emotional weight of reading: how a book left you, what ideas stuck, and what your reading history says about you.
 
-## user flow
-#### Discover & Pile: 
-Search books via the Open Library API and toss them into your TBR Pile—a messy, vertically stacked pile of books representing unread, un-retained knowledge.
+Status: paused, not deployed. 
 
-#### Progress: 
-Move a book to your dashboard as "In Progress" and update your live page tracking.
+(This was built as a learning project to go deeper than CRUD — AI-assisted reflection, concept extraction, and personalized "read receipts." Several core flows work end-to-end; a few features are incomplete or broken and are documented below so they can be picked up later.)
 
-The Reflection Flow: When marked as finished,
-You enter a reflection ritual: A 5-question cognitive prompt.
-A "Book Hangover" rating (1 - 5). 
-An optional, personal "letter to the book" note box.
+## Tech stack
+Framework: Next.js 16 (App Router, Turbopack)
 
-#### The "Read Receipt": 
-A Gemini AI pipeline synthesizes your data into a structured, Read Receipt 
+Language: TypeScript
 
-#### The Shelf: 
-Once reflected upon, the book earns its place on your custom-named shelves (e.g., "books that made me yearn"), displayed as an interactive canvas of vertical book spines. Clicking a spine reveals your saved reflection note.
+Styling: Tailwind CSS v4 (tokens in app/globals.css @theme block — no tailwind.config)
 
-#### Reading DNA: 
-Your reading themes, emotional hangovers, and cognitive patterns are aggregated into a visual profile.
+Database: Supabase Postgres via Prisma 7 (@prisma/adapter-pg)
 
-## Tech Stack
-Framework: Next.js (App Router) + TypeScript
+Auth: NextAuth v5, Google OAuth only
 
-ORM: Prisma 
+AI: Google Gemini API (gemini-1.5-flash) for reflection questions, concept extraction, and read receipt narratives
 
-Backend & Database: Supabase + PostgreSQL 
+Animation: Framer Motion
 
-Authentication: Google OAuth via Supabase (Securing isolated user sessions)
+Misc: react-hot-toast, lucide-react, canvas-confetti
 
-AI Engine: Gemini API 
+## What works end-to-end
+ 
+- Google OAuth sign-in
+- Book search via Open Library API, with covers, author, year, genre
+- Add a book to your TBR pile (saved to DB)
+- TBR pile rendered as a messy vertical stack of book spines — click a spine to see cover, author, description, and start/remove actions
+- Start reading a book from TBR (creates a `ReadingSession`, removes from TBR)
+- Dashboard shows real currently-reading state with a dynamic time-of-day greeting
+- Update reading progress (current page / total pages) with a visual progress bar
+- Mark a book as finished with a 1–5 "hangover rating"
+- Post-book reflection flow: AI-generated personal reflection questions (Gemini, with a hardcoded fallback if the API fails), plus a free-write "letter to this book" with a ruled-paper visual
+- Custom shelves: create a shelf, name it, give it a mood tag; only **finished** books can be shelved
+- Shelf detail page renders books as an actual multi-floor wooden bookshelf (vertical spines, floors split every 6 books, decorative sleeping cat + plant at the base)
+- Custom circle cursor (grows on hover, turns amber on click)
 
-Styling & Motion: Tailwind CSS + Framer Motion 
 
-Data Sources: Open Library API
+## Known issues / incomplete features
+ 
+1. **AI reflection synthesis doesn't actually synthesise.**
+   
+2. **Reading DNA page is disabled / not relied upon.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+3. **Router cache caused a "phantom no books in progress" bug** (fixed during build, documented here as a lesson).
+  
+4. **Hangover recovery recommendations were scoped but never built.**
+   The idea was a Gemini-powered "because you loved X, try these 3 books" feature shown after finishing a reflection. Never implemented.
+   
+6. **Not deployed.** Runs locally only (`npm run dev`). 
 
+
+  ## If picking this back up
+ 
+1. Fix the AI synthesis bug  
+2. Decide on reading DNA 
+3. Add the hangover recommendation feature
+5. Only then consider deployment (Vercel + Supabase production project, separate from dev).
