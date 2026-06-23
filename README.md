@@ -6,7 +6,16 @@ This tracks the emotional weight of reading: how a book left you, what ideas stu
 
 Status: paused, not deployed. 
 
-(This was built as a learning project to go deeper than CRUD — AI-assisted reflection, concept extraction, and personalized "read receipts." Several core flows work end-to-end; a few features are incomplete or broken and are documented below so they can be picked up later.)
+(This was built as a learning project to go deeper than CRUD — AI-assisted reflection, concept extraction, and personalized "read receipts." Several core flows work end-to-end; a few features are incomplete and are documented below so they can be picked up later.)
+
+<img width="1535" height="718" alt="Screenshot 2026-06-23 155510" src="https://github.com/user-attachments/assets/39dd58aa-d12e-4b51-a316-4342825c89fa" />
+<img width="1536" height="727" alt="Screenshot 2026-06-23 155531" src="https://github.com/user-attachments/assets/4197f000-8e8d-4ee2-b043-e8188e061790" />
+<img width="1532" height="712" alt="Screenshot 2026-06-23 155544" src="https://github.com/user-attachments/assets/39f4ea7f-418a-41d8-80da-2e2b953c161b" />
+<img width="1182" height="612" alt="Screenshot 2026-06-23 160434" src="https://github.com/user-attachments/assets/e98a80e9-3afe-42da-80d1-7c3562ab9ade" />
+<img width="1177" height="592" alt="Screenshot 2026-06-23 160648" src="https://github.com/user-attachments/assets/a9ce8153-5377-47ed-a4d8-2a5e124200eb" />
+
+
+
 
 ## Tech stack
 Framework: Next.js 16 (App Router, Turbopack)
